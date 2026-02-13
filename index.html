@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.H Media | Premium Store</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --card: #111111;
+            --gold: #d4af37;
+            --gold-light: #f1d592;
+            --text: #ffffff;
+            --muted: #888888;
+            --diamond: #00f2ff;
+            --purple: #a855f7; /* For Premium Apps */
+            --green: #22c55e;  /* For Editing */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: radial-gradient(circle, #1a1a1a 0%, #050505 100%);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin: 0;
+        }
+
+        header p { color: var(--muted); margin-top: 10px; font-size: 0.9rem; letter-spacing: 1px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            border-color: var(--gold);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Specialized Card Styles */
+        .card.special { border-color: #005a5f; }
+        .card.special:hover { border-color: var(--diamond); }
+        .card.special h2 { color: var(--diamond); }
+
+        .card.premium { border-color: #4c1d95; }
+        .card.premium:hover { border-color: var(--purple); }
+        .card.premium h2 { color: var(--purple); }
+
+        .card.editing { border-color: #14532d; }
+        .card.editing:hover { border-color: var(--green); }
+        .card.editing h2 { color: var(--green); }
+
+        .card h2 { color: var(--gold); font-size: 1.5rem; text-transform: uppercase; margin-bottom: 20px; }
+
+        label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 0.85rem; text-align: left; font-weight: bold; }
+
+        .app-select {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #333;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            outline: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            color: #000;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .card.special .btn { background: linear-gradient(45deg, #00b4db, #00f2ff); }
+        .card.premium .btn { background: linear-gradient(45deg, #7c3aed, #a855f7); color: #fff; }
+        .card.editing .btn { background: linear-gradient(45deg, #16a34a, #22c55e); color: #fff; }
+
+        .btn:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+            border-top: 1px solid #222;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>M.H MEDIA</h1>
+    <p>PREMIUM SOCIAL, GAMING & DIGITAL SERVICES</p>
+</header>
+
+<div class="container">
+    <div class="grid">
+        
+        <div class="card">
+            <h2>Followers</h2>
+            <label>Select Platform:</label>
+            <select id="followers-app" class="app-select">
+                <option value="TikTok Followers">TikTok</option>
+                <option value="Instagram Followers">Instagram</option>
+                <option value="Facebook Followers">Facebook</option>
+            </select>
+            <button class="btn" onclick="orderNow('followers-app')">Order Now</button>
+        </div>
+
+        <div class="card">
+            <h2>Likes</h2>
+            <label>Select Platform:</label>
+            <select id="likes-app" class="app-select">
+                <option value="TikTok Likes">TikTok</option>
+                <option value="Instagram Likes">Instagram</option>
+                <option value="Facebook Likes">Facebook</option>
+            </select>
+            <button class="btn" onclick="orderNow('likes-app')">Order Now</button>
+        </div>
+
+        <div class="card">
+            <h2>Views</h2>
+            <label>Select Platform:</label>
+            <select id="views-app" class="app-select">
+                <option value="TikTok Views">TikTok</option>
+                <option value="Instagram Views">Instagram</option>
+                <option value="Facebook Views">Facebook</option>
+            </select>
+            <button class="btn" onclick="orderNow('views-app')">Order Now</button>
+        </div>
+
+        <div class="card special">
+            <h2>FF Diamonds</h2>
+            <label>Select Package:</label>
+            <select id="ff-diamonds" class="app-select">
+                <option value="Free Fire 70 Diamonds">70 Diamonds</option>
+                <option value="Free Fire 140 Diamonds">140 Diamonds</option>
+                <option value="Free Fire 355 Diamonds">355 Diamonds</option>
+                <option value="Free Fire 713 Diamonds">713 Diamonds</option>
+                <option value="Free Fire 1426 Diamonds">1426 Diamonds</option>
+                <option value="Free Fire Weekly Membership">Weekly Membership</option>
+                <option value="Free Fire Monthly Membership">Monthly Membership</option>
+            </select>
+            <button class="btn" onclick="orderNow('ff-diamonds')">Order Now</button>
+        </div>
+
+        <div class="card editing">
+            <h2>Video Editing</h2>
+            <label>Service Type:</label>
+            <select id="editing-service" class="app-select">
+                <option value="TikTok/Reels Professional Edit">hd Quality Edit</option>
+                <option value="YouTube Video Editing">YouTube shorts Edit</option>
+                     </select>
+            <button class="btn" onclick="orderNow('editing-service')">Order Now</button>
+        </div>
+
+        <div class="card">
+            <h2>Fresh UK Account</h2>
+            <label>Platform:</label>
+            <select id="acc-app" class="app-select">
+                <option value="Fresh TikTok UK Account">TikTok UK Fresh</option>
+            </select>
+            <button class="btn" onclick="orderNow('acc-app')">Order Now</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 M.H MEDIA | WhatsApp: 03092008220</p>
+</footer>
+
+<script>
+    function orderNow(elementId) {
+        const phone = "923092008220"; 
+        const serviceName = document.getElementById(elementId).value;
+        
+        // Dynamic Message logic
+        const message = `ASSALAMUALAIKUM BHAI MUJHE ${serviceName.toUpperCase()} CHAHIYE. KINDLY EASYPAISA ACCOUNT NUMBER AUR DETAILS SEND KARDIEN.`;
+
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
